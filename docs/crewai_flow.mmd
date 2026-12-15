@@ -1,0 +1,23 @@
+flowchart TB
+  subgraph FlowOutside["Flow with @persist"]
+    R[receive_petition] --> RT{router route_petition}
+    RT -->|exam_deferral| D1[specialist_exam_deferral]
+    RT -->|credit_transfer| D2[specialist_credit_transfer]
+    RT -->|late_course_drop| D3[specialist_late_course_drop]
+
+    subgraph CrewInside["Crew inside"]
+      D1 --> C1[draft Task output_pydantic + guardrail]
+      D2 --> C1
+      D3 --> C1
+    end
+
+    C1 --> PC[policy_critic]
+    PC --> AC{router after_critic}
+    AC -->|needs_auto_revise| AR[auto_revise max 2]
+    AR --> PC
+    AC -->|to_faculty_gate| FG[faculty_gate HITL]
+    FG -->|approve or edit| FZ[finalize]
+    FG -->|reject| REV[revise_after_hitl]
+    REV --> FZ
+    FG -->|missing hitl| PAUSE[[persisted pause]]
+  end

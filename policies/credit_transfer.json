@@ -1,0 +1,30 @@
+{
+  "petition_type": "credit_transfer",
+  "policy_id": "PO-CT-12",
+  "title": "External Credit Transfer Policy",
+  "summary": "Credits earned at another recognized institution may transfer if the syllabus maps to a Vijaybhoomi course and the grade meets the floor.",
+  "rules": [
+    {
+      "id": "PO-CT-12.1",
+      "text": "Petition must list the external course title, institution, credit hours, and the target Vijaybhoomi course code."
+    },
+    {
+      "id": "PO-CT-12.2",
+      "text": "Only grades of B- or higher (or equivalent) are transferable; pass/fail grades are not accepted."
+    },
+    {
+      "id": "PO-CT-12.3",
+      "text": "Maximum transferable credits toward the degree is 24; major-core courses need department countersignature."
+    },
+    {
+      "id": "PO-CT-12.4",
+      "text": "Unofficial transcripts may start review; official sealed transcripts are required before the transfer is posted."
+    }
+  ],
+  "allowed_actions": [
+    "approve_transfer",
+    "request_syllabus_or_transcript",
+    "deny_transfer"
+  ],
+  "citation_pattern": "PO-CT-12"
+}

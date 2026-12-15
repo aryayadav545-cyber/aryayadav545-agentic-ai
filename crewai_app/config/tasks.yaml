@@ -1,0 +1,42 @@
+classify_petition:
+  description: >
+    Read the student petition below and return ONLY one label:
+    exam_deferral | credit_transfer | late_course_drop
+
+    Petition:
+    {petition_text}
+  expected_output: A single petition_type label
+  agent: triage_clerk
+
+draft_recommendation:
+  description: >
+    Using the rules for petition_type={petition_type}, draft a JSON object with
+    keys petition_type, recommended_action, policy_citation, decision_memo.
+
+    Rules:
+    {policy_text}
+
+    Allowed actions must come from the policy file. decision_memo must be under
+    90 words. policy_citation must be a real rule id from the rules list.
+
+    Student petition:
+    {petition_text}
+
+    Feedback to address (may be empty):
+    {feedback}
+  expected_output: JSON matching the PetitionDecision schema
+  agent: policy_drafter
+  output_pydantic: PetitionDecision
+
+critique_draft:
+  description: >
+    Review this draft recommendation for substance against the petition.
+    Reply JSON {{"passed": bool, "feedback": str}}.
+
+    Petition:
+    {petition_text}
+
+    Draft:
+    {draft_json}
+  expected_output: JSON with passed and feedback
+  agent: policy_critic

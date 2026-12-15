@@ -1,0 +1,30 @@
+{
+  "petition_type": "late_course_drop",
+  "policy_id": "PO-LD-07",
+  "title": "Late Course Drop Policy",
+  "summary": "After the published drop deadline, a course may be dropped only for documented extraordinary circumstances and with advisor acknowledgment.",
+  "rules": [
+    {
+      "id": "PO-LD-07.1",
+      "text": "Petitions filed after the census date require a written reason and advisor sign-off."
+    },
+    {
+      "id": "PO-LD-07.2",
+      "text": "Academic difficulty alone is not sufficient; students must show a change in circumstance after the deadline."
+    },
+    {
+      "id": "PO-LD-07.3",
+      "text": "A late drop appears as W on the transcript if approved before the last teaching week; after that week only Incomplete pathways apply."
+    },
+    {
+      "id": "PO-LD-07.4",
+      "text": "Scholarship and visa students must be flagged for compliance review before a drop is finalized."
+    }
+  ],
+  "allowed_actions": [
+    "approve_late_drop",
+    "request_advisor_signoff",
+    "deny_late_drop"
+  ],
+  "citation_pattern": "PO-LD-07"
+}

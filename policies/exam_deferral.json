@@ -1,0 +1,30 @@
+{
+  "petition_type": "exam_deferral",
+  "policy_id": "PO-EX-04",
+  "title": "Examination Deferral Policy",
+  "summary": "Students may request deferral of a midterm or final when a documented medical or bereavement event overlaps the exam window.",
+  "rules": [
+    {
+      "id": "PO-EX-04.1",
+      "text": "A deferral petition must name the exam course code and the originally scheduled exam date."
+    },
+    {
+      "id": "PO-EX-04.2",
+      "text": "Medical claims require a clinic note dated within 7 days of the exam; bereavement claims require a relationship statement."
+    },
+    {
+      "id": "PO-EX-04.3",
+      "text": "Deferral is not granted for travel convenience, internship interviews, or overlapping elective events."
+    },
+    {
+      "id": "PO-EX-04.4",
+      "text": "Approved deferrals are rescheduled once within the same term; a second deferral needs Dean approval."
+    }
+  ],
+  "allowed_actions": [
+    "approve_deferral",
+    "request_documentation",
+    "deny_deferral"
+  ],
+  "citation_pattern": "PO-EX-04"
+}

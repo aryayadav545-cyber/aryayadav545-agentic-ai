@@ -1,0 +1,32 @@
+flowchart TB
+  subgraph Intake
+    START([START]) --> classify[classify]
+  end
+
+  subgraph Specialists["Specialist handlers (rules loaded per category)"]
+    classify -->|Command goto| S1[specialist_exam_deferral]
+    classify -->|Command goto| S2[specialist_credit_transfer]
+    classify -->|Command goto| S3[specialist_late_course_drop]
+  end
+
+  subgraph CriticLoop["Reflection + deterministic guardrail"]
+    S1 --> critic[policy_critic]
+    S2 --> critic
+    S3 --> critic
+    critic -->|fail and revisions under 2| revise[revise_draft]
+    revise -->|Command goto same specialist| S1
+    revise -->|Command| S2
+    revise -->|Command| S3
+    critic -->|pass or cap hit| HITL
+  end
+
+  subgraph HITL["Human-in-the-loop pause"]
+    HITL[faculty_hitl interrupt]
+    HITL -->|Approve or Edit| FIN[finalize]
+    HITL -->|Reject with feedback| RAH[revise_after_hitl]
+    RAH -->|preserved petition_type| S1
+    RAH --> S2
+    RAH --> S3
+  end
+
+  FIN --> END([END])
