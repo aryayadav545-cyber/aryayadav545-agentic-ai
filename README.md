@@ -1,6 +1,6 @@
 # PetitionGate — Programs Office Policy Desk
 
-STAI343 end-term (Animesh Pradhan). Local agent desk that triages student petitions into **Exam Deferral**, **Credit Transfer**, or **Late Course Drop**, drafts a recommendation against a tiny JSON rulebook, runs a Policy Critic (deterministic + LLM, max 2 revisions), then pauses for faculty Approve / Edit / Reject-with-feedback **without re-running classification**.
+STAI343 end-term (Arya Yadav). Local agent desk that triages student petitions into **Exam Deferral**, **Credit Transfer**, or **Late Course Drop**, drafts a recommendation against a tiny JSON rulebook, runs a Policy Critic (deterministic + LLM, max 2 revisions), then pauses for faculty Approve / Edit / Reject-with-feedback **without re-running classification**.
 
 Two implementations of the same workflow:
 
