@@ -71,6 +71,12 @@ python -m crewai_app.run --petition fixtures/petitions/credit_happy.txt --hitl p
 python -m crewai_app.run --resume-id <state_id> --hitl approve
 ```
 
+## Notebook walkthrough
+
+Open `walkthrough.ipynb` in VS Code (Jupyter extension) and pick the repo's `.venv` as the kernel.
+Run the cells top to bottom from the repo root; each stage has its own heading and imports the repo code directly.
+Without Ollama it uses the heuristic fallback, so no setup beyond `pip install -r requirements.txt` is needed.
+
 ## Three scripted failure demos (viva)
 
 ```bash
