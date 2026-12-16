@@ -78,7 +78,7 @@ python scripts/demo_failures.py
 ```
 
 1. **Guardrail trip** — memo >90 words + fake citation → deterministic fail  
-2. **Critic revision** — vacation/travel deferral → substance / policy pressure + revision_count  
+2. **Critic revision** — travel deferral with a seeded bad first draft (fake citation) → critic fails, revision loop runs, `revision_count` ≥ 1  
 3. **HITL reject** — faculty reject feedback → `revise_after_hitl` with `classify` exactly once  
 
 ## Fixtures

@@ -6,15 +6,18 @@ from __future__ import annotations
 import json
 import sys
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from langgraph.types import Command
 
+from langgraph_app import nodes
 from langgraph_app.graph import compile_graph
 from langgraph_app.state import empty_state
 from shared.guardrails import deterministic_policy_check
+from shared.llm import draft_decision
 from shared.schema import PetitionDecision, PetitionType
 
 
@@ -32,6 +35,24 @@ def demo_guardrail_trip() -> None:
     assert not ok
 
 
+def _bad_first_draft():
+    """First specialist call returns a non-compliant draft; later calls use the real drafter."""
+    calls = {"n": 0}
+
+    def draft(petition_text, petition_type, feedback="", model=None):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            return PetitionDecision(
+                petition_type=petition_type,
+                recommended_action="approve_deferral",
+                policy_citation="PO-FAKE-99",
+                decision_memo="Approved so the student can keep the flight tickets.",
+            )
+        return draft_decision(petition_text, petition_type, feedback=feedback, model=model)
+
+    return draft
+
+
 def demo_critic_revision() -> None:
     print("\n=== Demo 2: critic forces revision (travel deferral) ===")
     text = (ROOT / "fixtures/petitions/deferral_should_fail.txt").read_text()
@@ -41,7 +62,8 @@ def demo_critic_revision() -> None:
         "tags": ["petitiongate", "demo", "critic"],
         "metadata": {"demo": "critic_revision"},
     }
-    graph.invoke(empty_state(text), config=config)
+    with patch.object(nodes, "draft_decision", _bad_first_draft()):
+        graph.invoke(empty_state(text), config=config)
     state = graph.get_state(config)
     events = state.values.get("events", [])
     critic_events = [e for e in events if e.get("node") == "policy_critic"]
