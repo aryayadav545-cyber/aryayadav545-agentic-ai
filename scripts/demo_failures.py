@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Three viva failure traces required by the rubric."""
+"""Three failure demos: guardrail trip, critic-driven revision, HITL reject without re-classification."""
 
 from __future__ import annotations
 

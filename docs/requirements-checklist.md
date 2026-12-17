@@ -23,5 +23,5 @@
 | `output_pydantic` and Task Guardrail | `build_draft_task` in `crewai_app/crew_factory.py` (`guardrail=crewai_task_guardrail`) |
 | `@router` and `@persist()` | `crewai_app/flow.py` |
 | Comparative defense: primitive placement and one porting tradeoff | `DEFENSE.md` |
-| Failure tracing for the viva | `scripts/demo_failures.py`, `walkthrough.ipynb` |
+| Failure tracing demos | `scripts/demo_failures.py`, `walkthrough.ipynb` |
 | Single repository, no cloud keys | whole repo; Ollama only |

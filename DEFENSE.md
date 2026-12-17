@@ -11,7 +11,7 @@ The category decision is a closed set of three labels. Once chosen, the graph mu
 Wording a faculty-facing memo is generative. The LLM sees only the loaded rulebook for that lane (`policies/*.json`) plus the petition text. It does not get to invent new policy ids.
 
 **Deterministic guardrail (Python, shared)**  
-`shared/guardrails.py` enforces: memo ≤ 90 words, `policy_citation` ∈ known rule ids for that type, `recommended_action` ∈ `allowed_actions`. This runs in the LangGraph `policy_critic` node and as a CrewAI Task `guardrail=`. Hard shape checks do not belong in the LLM — they are cheap, stable, and easy to fail on purpose in viva.
+`shared/guardrails.py` enforces: memo ≤ 90 words, `policy_citation` ∈ known rule ids for that type, `recommended_action` ∈ `allowed_actions`. This runs in the LangGraph `policy_critic` node and as a CrewAI Task `guardrail=`. Hard shape checks do not belong in the LLM — they are cheap, stable, and easy to fail on purpose in a demo.
 
 **LLM substance check (after the hard check)**  
 Only if the deterministic check passes do we ask the model whether the recommendation actually fits the petition (e.g. vacation travel must not be an approved deferral). Cap is two automated revisions (`revision_count`), then we escalate to faculty anyway.

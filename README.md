@@ -37,7 +37,7 @@ ollama pull llama3.2:3b   # default model; override with: export OLLAMA_MODEL=<n
 ollama serve              # if not already running
 ```
 
-If Ollama / `llama3.2:3b` is missing, both runners still execute using a local heuristic fallback so routing, guardrails, HITL, and schema checks can be rehearsed. The README and handoff call this out — swap in a real local model for the viva LLM substance path.
+If Ollama or the model is not available, both runners fall back to a simple keyword classifier and drafter, so routing, guardrails, the HITL pause and the schema checks still run. Install the model to exercise the LLM drafting and substance check.
 
 ## Run LangGraph (primary)
 
@@ -77,9 +77,9 @@ python -m crewai_app.run --resume-id <state_id> --hitl approve
 
 Open `walkthrough.ipynb` in VS Code (Jupyter extension) and pick the repo's `.venv` as the kernel.
 Run the cells top to bottom from the repo root; each stage has its own heading and imports the repo code directly.
-Without Ollama it uses the heuristic fallback, so no setup beyond `pip install -r requirements.txt` is needed.
+The notebook checks for Ollama in its first cell and prints what to do if the model is missing.
 
-## Three scripted failure demos (viva)
+## Three scripted failure demos
 
 ```bash
 python scripts/demo_failures.py

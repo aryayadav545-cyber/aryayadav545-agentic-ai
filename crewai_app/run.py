@@ -44,11 +44,7 @@ def main(argv: list[str] | None = None) -> int:
             "hitl_feedback": args.feedback,
         }
         if args.hitl == "edit":
-            # placeholder; real edit filled after a first draft — for one-shot demo we
-            # let the flow draft first via a pause... simpler: pre-seed empty and
-            # switch to approve-after path. For edit demo, run pause then resume.
-            inputs["hitl_action"] = "approve"  # replaced below after dry structure
-            # Actually for edit we need a draft first. Two-step:
+            # an edit needs a draft to work from: pause first, then resume with the edited draft
             inputs["hitl_action"] = None
 
         result = flow.kickoff(inputs=inputs)

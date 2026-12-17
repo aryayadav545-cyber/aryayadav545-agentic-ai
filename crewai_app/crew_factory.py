@@ -80,7 +80,7 @@ def run_specialist_crew(
     """Flow-outside / Crew-inside: one specialist crew per routed category."""
     llm = build_llm()
     if llm is None:
-        # Local fallback keeps the pipeline explainable when Ollama is down.
+        # No Ollama: use the shared keyword drafter so the flow still runs.
         decision = draft_decision(
             petition_text,
             PetitionType(petition_type),

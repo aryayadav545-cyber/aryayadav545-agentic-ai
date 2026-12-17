@@ -206,5 +206,5 @@ def finalize(state: PetitionState) -> dict[str, Any]:
 
 
 def fanout_demo_send(petition_text: str) -> Send:
-    """Optional Send() helper kept for viva — shows map-style dispatch API."""
+    """Send-based dispatch into classify, as an alternative to Command routing."""
     return Send("classify", {"petition_text": petition_text, "events": []})

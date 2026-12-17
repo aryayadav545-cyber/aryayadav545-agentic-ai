@@ -47,7 +47,7 @@ flowchart TB
 ```
 
 Notes:
-- Adaptive routing uses `Command(goto=...)` from `classify` (also `Send` helper exported for viva).
+- Adaptive routing uses `Command(goto=...)` from `classify` (a `Send` helper is also exported).
 - State schema: `PetitionState` with an `events` reducer for telemetry.
 - Checkpointer: `MemorySaver` (swap for Sqlite in longer sessions).
 - HITL: `interrupt()` → resume with `Command(resume={action, feedback, edited_decision})`.
