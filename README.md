@@ -31,11 +31,11 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
 # Ollama (local)
-ollama pull lfm3          # or: export OLLAMA_MODEL=llama3.2
+ollama pull llama3.2:3b   # default model; override with: export OLLAMA_MODEL=<name>
 ollama serve              # if not already running
 ```
 
-If Ollama / `lfm3` is missing, both runners still execute using a local heuristic fallback so routing, guardrails, HITL, and schema checks can be rehearsed. The README and handoff call this out — swap in a real local model for the viva LLM substance path.
+If Ollama / `llama3.2:3b` is missing, both runners still execute using a local heuristic fallback so routing, guardrails, HITL, and schema checks can be rehearsed. The README and handoff call this out — swap in a real local model for the viva LLM substance path.
 
 ## Run LangGraph (primary)
 

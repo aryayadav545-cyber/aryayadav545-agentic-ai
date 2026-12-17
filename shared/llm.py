@@ -8,22 +8,30 @@ from typing import Any, Optional
 from .policy_loader import load_policy, rules_as_text
 from .schema import PetitionDecision, PetitionType
 
-# Prefer lfm3 when present; otherwise whatever OLLAMA_MODEL says.
-DEFAULT_MODEL = os.environ.get("OLLAMA_MODEL", "lfm3")
+DEFAULT_MODEL = os.environ.get("OLLAMA_MODEL", "llama3.2:3b")
 OLLAMA_BASE = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434")
 
 
-def ollama_available(model: Optional[str] = None) -> bool:
+def ollama_models() -> Optional[list[str]]:
+    """Installed model names, or None when the Ollama server is not reachable."""
     try:
         import urllib.request
 
         with urllib.request.urlopen(f"{OLLAMA_BASE}/api/tags", timeout=2) as resp:
             data = json.loads(resp.read().decode())
-        names = {m.get("name", "").split(":")[0] for m in data.get("models", [])}
-        target = (model or DEFAULT_MODEL).split(":")[0]
-        return target in names or bool(names)
+        return [m.get("name", "") for m in data.get("models", [])]
     except Exception:  # noqa: BLE001
+        return None
+
+
+def ollama_available(model: Optional[str] = None) -> bool:
+    names = ollama_models()
+    if names is None:
         return False
+    target = model or DEFAULT_MODEL
+    if ":" in target:
+        return target in names
+    return any(n.split(":")[0] == target for n in names)
 
 
 def get_chat_model(model: Optional[str] = None):
