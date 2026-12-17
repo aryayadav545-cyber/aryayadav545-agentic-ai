@@ -9,6 +9,8 @@ Two implementations of the same workflow:
 
 No cloud API keys. Ollama only.
 
+Repository: https://github.com/aryayadav545-cyber/aryayadav545-agentic-ai
+
 ## Layout
 
 ```
@@ -75,7 +77,7 @@ python -m crewai_app.run --resume-id <state_id> --hitl approve
 
 ## Notebook walkthrough
 
-Open `walkthrough.ipynb` in VS Code (Jupyter extension) and pick the repo's `.venv` as the kernel.
+Open the project folder in VS Code, open `walkthrough.ipynb` (Jupyter extension) and pick the repo's `.venv` as the kernel.
 Run the cells top to bottom from the repo root; each stage has its own heading and imports the repo code directly.
 The notebook checks for Ollama in its first cell and prints what to do if the model is missing.
 
