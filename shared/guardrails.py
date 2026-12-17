@@ -61,7 +61,7 @@ def deterministic_policy_check(
     return True, "deterministic_ok"
 
 
-def crewai_task_guardrail(task_output: Any) -> tuple[bool, Any]:
+def crewai_task_guardrail(task_output: Any):
     """CrewAI Task guardrail adapter: (ok, feedback_or_output)."""
     raw = getattr(task_output, "pydantic", None) or getattr(task_output, "json_dict", None)
     if raw is None:

@@ -72,7 +72,7 @@ class PetitionGateFlow(Flow[FlowState]):
             petition_type=self.state.petition_type or "",
             feedback=self.state.critic_feedback,
         )
-        self.state.draft = decision.model_dump()
+        self.state.draft = decision.model_dump(mode="json")
         _evt(
             self.state,
             f"specialist_{self.state.petition_type}",
@@ -176,7 +176,7 @@ class PetitionGateFlow(Flow[FlowState]):
                 "state_id": str(getattr(self.state, "id", "")),
             }
         decision = PetitionDecision.model_validate(self.state.draft)
-        self.state.final_decision = decision.model_dump()
+        self.state.final_decision = decision.model_dump(mode="json")
         _evt(self.state, "finalize", decision=self.state.final_decision)
         return {
             "status": "final",
