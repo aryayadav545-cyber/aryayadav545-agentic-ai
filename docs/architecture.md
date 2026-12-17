@@ -4,37 +4,46 @@
 
 ```mermaid
 flowchart TB
-  subgraph Intake
-    START([START]) --> classify[classify]
+  START([START]) --> classify
+
+  subgraph Intake["Intake (runs once per petition)"]
+    classify[classify]
   end
+
+  classify -->|"Command goto by petition_type"| Specialists
 
   subgraph Specialists["Specialist handlers (rules loaded per category)"]
-    classify -->|Command goto| S1[specialist_exam_deferral]
-    classify -->|Command goto| S2[specialist_credit_transfer]
-    classify -->|Command goto| S3[specialist_late_course_drop]
+    direction LR
+    S1[specialist_exam_deferral]
+    S2[specialist_credit_transfer]
+    S3[specialist_late_course_drop]
   end
 
-  subgraph CriticLoop["Reflection + deterministic guardrail"]
-    S1 --> critic[policy_critic]
-    S2 --> critic
-    S3 --> critic
-    critic -->|fail and revisions under 2| revise[revise_draft]
-    revise -->|Command goto same specialist<br/>no re-classify| S1
-    revise -->|Command| S2
-    revise -->|Command| S3
-    critic -->|pass or cap hit| HITL
+  S1 --> critic
+  S2 --> critic
+  S3 --> critic
+
+  subgraph CriticLoop["Reflection: deterministic guardrail + LLM check, max 2 revisions"]
+    critic[policy_critic]
+    revise[revise_draft]
+    critic -->|"fail and revision_count under 2"| revise
   end
 
-  subgraph HITL["Human-in-the-loop pause"]
-    HITL[faculty_hitl<br/>interrupt]
-    HITL -->|Approve / Edit<br/>Command resume| FIN[finalize]
-    HITL -->|Reject + feedback<br/>Command → revise_after_hitl| RAH[revise_after_hitl]
-    RAH -->|same petition_type only| S1
-    RAH --> S2
-    RAH --> S3
+  revise -->|"Command goto same specialist (no re-classify)"| Specialists
+  critic -->|"pass, or revision cap hit"| faculty_hitl
+
+  subgraph HumanGate["Human-in-the-loop"]
+    faculty_hitl{{"faculty_hitl: interrupt() PAUSE, checkpointed"}}
+    revise_after_hitl[revise_after_hitl]
+    faculty_hitl -->|"reject + feedback"| revise_after_hitl
   end
 
-  FIN --> END([END])
+  revise_after_hitl -->|"same petition_type (no re-classify)"| Specialists
+  faculty_hitl -->|"approve, or edit (Command resume)"| finalize[finalize]
+  finalize --> END([END])
+
+  classDef pause fill:#ffe08a,stroke:#b8860b,stroke-width:3px;
+  class faculty_hitl pause;
 ```
 
 Notes:

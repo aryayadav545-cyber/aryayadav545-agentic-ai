@@ -19,7 +19,9 @@ crewai_app/             # Flow + Crew parity
   config/agents.yaml
   config/tasks.yaml
 fixtures/petitions/     # 6 goldens (2 per category: happy + should-fail)
-docs/architecture.md    # Mermaid LangGraph + CrewAI diagrams
+docs/architecture.md    # Mermaid LangGraph + CrewAI diagrams (.mmd sources, .png and .svg renders)
+docs/requirements-checklist.md  # paper requirement -> file map
+walkthrough.ipynb       # run everything cell by cell
 DEFENSE.md              # primitive placement + one porting tradeoff
 scripts/demo_failures.py
 ```

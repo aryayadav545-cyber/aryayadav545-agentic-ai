@@ -64,6 +64,9 @@ class PetitionGateFlow(Flow[FlowState]):
         return self.state.petition_type
 
     def _draft_with_crew(self) -> PetitionDecision:
+        if self.state.hitl_action and self.state.draft and not self.state.post_hitl_revise:
+            # restored after the faculty pause: reuse the persisted draft instead of drafting again
+            return PetitionDecision.model_validate(self.state.draft)
         decision = run_specialist_crew(
             petition_text=self.state.petition_text,
             petition_type=self.state.petition_type or "",
